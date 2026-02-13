@@ -1,0 +1,252 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Luxury homepage refresh + Shopify dynamic collections, merchandising, and trust modules",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "summary": "Refresh the homepage hero with the exact new luxury copy and “Shop Collection” CTA while keeping the minimal, high-impact hero image layout.",
+      "acceptanceCriteria": [
+        "Homepage hero headline text matches exactly: “Elevate Your Bedroom into a Luxury Sanctuary”.",
+        "Homepage hero subheading text matches exactly: “Premium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort”.",
+        "Homepage hero primary CTA label matches exactly: “Shop Collection” and routes to the main shop/products experience.",
+        "Hero remains visually minimal (no additional clutter added) and preserves premium luxury styling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/copy.ts",
+          "operation": "modify",
+          "description": "Update BRAND_COPY.hero fields to match the exact required headline, subheading, and CTA label for the redesigned hero."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update the existing Hero Section to render the exact new copy and ensure the CTA navigates to the main shop/products experience while preserving minimal premium styling and continuing to use the existing lifestyle hero image."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Add a luxury-minimal About section on the homepage with the exact provided paragraph copy.",
+      "acceptanceCriteria": [
+        "Homepage contains an “About” section including the paragraph text exactly as provided.",
+        "Section typography and spacing match the existing luxury minimal visual system.",
+        "Section renders correctly on mobile, tablet, and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add/replace a homepage content block as an “About” section and render the provided paragraph copy exactly, styled consistently with the site’s luxury minimal system."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Standardize product description presentation into a premium benefit-focused bullet list template on product detail (and avoid generic one-liner descriptions elsewhere).",
+      "acceptanceCriteria": [
+        "On Product Detail pages, the main description area is rendered as a bulleted list using exactly the provided bullet lines.",
+        "On Product Card/Product Listing and any other product summary placements that show descriptions, descriptions are not shown as generic one-liners; they follow the same premium bullet template or are omitted in favor of clean presentation (no generic text).",
+        "No product shows raw/flat “Bedsheet 3D design”-style UI description formatting."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Replace the current flat product.description rendering with a premium bullet list using exactly the provided bullet statements as the default template."
+        },
+        {
+          "path": "frontend/src/components/products/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Confirm product cards do not render generic one-line descriptions; keep presentation clean (title + price + image) or align with the premium bullet template if any description is added later."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Implement Shopify-powered dynamic collection browsing for Trending Now, Best Sellers, New Arrivals, and curated collections with dedicated navigable views.",
+      "acceptanceCriteria": [
+        "App can fetch and display products for each requested dynamic collection from Shopify (not hardcoded).",
+        "Each dynamic collection has a dedicated navigable view (route/page) that lists the collection’s products.",
+        "Collection views support existing grid responsiveness and maintain luxury styling consistency."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/shopify/client.ts",
+          "operation": "modify",
+          "description": "Extend the Shopify Storefront client with additional collection-driven query capabilities (collection-based product retrieval) to power dynamic collection browsing."
+        },
+        {
+          "path": "frontend/src/lib/shopify/types.ts",
+          "operation": "modify",
+          "description": "Add/extend TypeScript types needed to support Shopify collection-driven product responses used by dynamic collection pages."
+        },
+        {
+          "path": "frontend/src/hooks/useShopifyProducts.ts",
+          "operation": "modify",
+          "description": "Enhance product fetching to support dynamic collection modes (e.g., collection handle-based fetching and/or smart sorting modes for Trending/Best Sellers/New Arrivals), ensuring results remain Shopify-powered and not hardcoded."
+        },
+        {
+          "path": "frontend/src/pages/CollectionPage.tsx",
+          "operation": "create",
+          "description": "Create a dedicated collection browsing page that loads Shopify-powered products for a given collection key (Trending Now, Best Sellers, New Arrivals, Royal Collection, Modern Luxury Collection, Premium 7D Series) and renders them using the existing responsive grid and luxury styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a navigable route/page for collection browsing (dedicated view) and wire it into the router so each requested dynamic collection is directly accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Add curated product sections on the homepage for dynamic collections with headings and links to full collection views.",
+      "acceptanceCriteria": [
+        "Homepage includes distinct sections titled “Trending Now”, “Best Sellers”, and “New Arrivals”.",
+        "Homepage also includes sections for the curated collections mentioned by the user (Royal Collection, Modern Luxury Collection, Premium 7D Series).",
+        "Each homepage section renders a product subset and provides a link/CTA to view the full collection page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add distinct curated sections for “Trending Now”, “Best Sellers”, “New Arrivals”, “Royal Collection”, “Modern Luxury Collection”, and “Premium 7D Series”, each showing a Shopify-powered subset and linking to the corresponding dedicated collection view."
+        },
+        {
+          "path": "frontend/src/components/products/ProductGrid.tsx",
+          "operation": "modify",
+          "description": "Ensure the existing grid component supports rendering smaller curated subsets cleanly (spacing, empty/loading states) while maintaining luxury styling consistency."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Update header navigation to include the full suggested menu and route product-group entries to Shopify-powered collection/filters.",
+      "acceptanceCriteria": [
+        "Header navigation includes links for all listed items (responsive for desktop and mobile menus).",
+        "Menu entries that represent product groupings (3D/5D/7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers) route to collection-driven product listings (Shopify-powered).",
+        "“Home”, “About Us”, and “Contact” route to existing pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Replace the current simplified navLinks with the full suggested menu (Home, Shop, 3D Bedsheets, 5D Bedsheets, 7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers, About Us, Contact), ensuring desktop and mobile menus route product-group items to Shopify-powered collection browsing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Align footer shop/company links with the updated collection-driven browsing destinations (where relevant) while preserving existing luxury styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Add minimal luxury trust/value blocks on homepage and product detail highlighting reviews, shipping, returns, secure checkout, and conditional COD.",
+      "acceptanceCriteria": [
+        "Homepage displays all listed trust/value items in a consistent, minimal luxury block.",
+        "Product Detail page displays the same trust/value items in a consistent, minimal luxury block.",
+        "Cash on Delivery is displayed only when the app can confidently represent it as supported; otherwise it is omitted or labeled in a non-misleading way (no false promise)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/common/TrustValueBlocks.tsx",
+          "operation": "create",
+          "description": "Create a reusable trust/value block component that renders: Customer Reviews, Free Shipping info, Easy Return Policy, Secure Checkout, and conditionally Cash on Delivery (only when the UI can safely assert support). Use existing luxury minimal styling."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Replace or augment the existing homepage trust bar to render the required trust/value items using the new TrustValueBlocks component and the required generated icon assets. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add the same TrustValueBlocks module to the Product Detail page in a consistent minimal-luxury placement. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-customer-reviews.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated asset file for the customer reviews icon at the exact path for UI wiring."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-easy-returns.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated asset file for the easy returns icon at the exact path for UI wiring."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-cash-on-delivery.dim_128x128.png",
+          "operation": "create",
+          "description": "Add the generated asset file for the cash on delivery icon at the exact path for UI wiring."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Add low-inventory “Limited Stock Available” merchandising on product detail using Shopify inventory signals and ensure homepage discovery modules exist.",
+      "acceptanceCriteria": [
+        "Product Detail page can display “Limited Stock Available” only under a defined low-stock condition using Shopify data (e.g., quantityAvailable under a chosen threshold).",
+        "“Limited Stock Available” does not show for out-of-stock items or items without low-stock signal.",
+        "Homepage includes clear discovery modules for “Trending Now”, “Best Sellers”, and “New Arrivals” (may be satisfied by the curated homepage sections)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add contextual “Limited Stock Available” messaging driven by Shopify variant availability data (e.g., quantityAvailable threshold) and ensure it never displays for out-of-stock items or when no reliable low-stock signal exists."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure clear discovery modules for “Trending Now”, “Best Sellers”, and “New Arrivals” exist on the homepage (may be satisfied by the curated sections added for REQ-20)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Add optional luxury homepage enhancements: Why Choose Us checklist, Instagram placeholder grid, and a slim top offer banner with exact text.",
+      "acceptanceCriteria": [
+        "Homepage includes a “Why Choose Us” section with the four provided checklist lines.",
+        "Homepage includes an Instagram/social-proof section with a simple grid layout and placeholder images (static assets).",
+        "A slim offer banner appears at the top of the site with the exact text “Free Shipping on Orders Above ₹999”, styled to remain minimal and non-cluttered."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/TopOfferBanner.tsx",
+          "operation": "create",
+          "description": "Create a slim, minimal top offer banner component that displays the exact text “Free Shipping on Orders Above ₹999” without clutter."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Wire the TopOfferBanner into the global layout so it appears at the top of the site above the header. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add a “Why Choose Us” section with the four provided checklist lines and an Instagram/social-proof section with a small grid using the required generated placeholder tile assets. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/instagram-1.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated Instagram-style placeholder tile 1 at the exact path for homepage wiring."
+        },
+        {
+          "path": "frontend/public/assets/generated/instagram-2.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated Instagram-style placeholder tile 2 at the exact path for homepage wiring."
+        },
+        {
+          "path": "frontend/public/assets/generated/instagram-3.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated Instagram-style placeholder tile 3 at the exact path for homepage wiring."
+        },
+        {
+          "path": "frontend/public/assets/generated/instagram-4.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated Instagram-style placeholder tile 4 at the exact path for homepage wiring."
+        }
+      ]
+    }
+  ]
+}

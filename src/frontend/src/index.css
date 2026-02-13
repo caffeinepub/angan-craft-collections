@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Luxury Angan Craft Collections Palette */
+        --radius: 0.25rem;
+        
+        /* Soft Beige #F5F1EA → oklch(0.96 0.01 75) */
+        --background: 0.96 0.01 75;
+        
+        /* Deep Charcoal #2B2B2B → oklch(0.22 0 0) */
+        --foreground: 0.22 0 0;
+        
+        /* Warm White #FFFFFF */
+        --card: 1 0 0;
+        --card-foreground: 0.22 0 0;
+        
+        /* Ivory #FAF8F3 → oklch(0.98 0.005 85) */
+        --popover: 0.98 0.005 85;
+        --popover-foreground: 0.22 0 0;
+        
+        /* Deep Charcoal for primary actions */
+        --primary: 0.22 0 0;
+        --primary-foreground: 1 0 0;
+        
+        /* Soft Beige for secondary */
+        --secondary: 0.96 0.01 75;
+        --secondary-foreground: 0.22 0 0;
+        
+        /* Muted beige tones */
+        --muted: 0.94 0.01 75;
+        --muted-foreground: 0.5 0 0;
+        
+        /* Soft Gold Accent #C6A75E → oklch(0.72 0.08 85) */
+        --accent: 0.72 0.08 85;
+        --accent-foreground: 0.22 0 0;
+        
+        /* Destructive (minimal, refined) */
+        --destructive: 0.55 0.18 25;
+        --destructive-foreground: 1 0 0;
+        
+        /* Borders - very subtle */
+        --border: 0.88 0.01 75;
+        --input: 0.88 0.01 75;
+        --ring: 0.72 0.08 85;
+    }
+
+    .dark {
+        /* Dark mode: Deep Charcoal background with warm accents */
+        --background: 0.18 0 0;
+        --foreground: 0.96 0.01 75;
+        --card: 0.22 0 0;
+        --card-foreground: 0.96 0.01 75;
+        --popover: 0.22 0 0;
+        --popover-foreground: 0.96 0.01 75;
+        --primary: 0.96 0.01 75;
+        --primary-foreground: 0.22 0 0;
+        --secondary: 0.28 0 0;
+        --secondary-foreground: 0.96 0.01 75;
+        --muted: 0.28 0 0;
+        --muted-foreground: 0.65 0 0;
+        --accent: 0.72 0.08 85;
+        --accent-foreground: 0.22 0 0;
+        --destructive: 0.55 0.18 25;
+        --destructive-foreground: 0.96 0.01 75;
+        --border: 0.28 0 0;
+        --input: 0.28 0 0;
+        --ring: 0.72 0.08 85;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+    }
+}
+
+@layer utilities {
+    /* Luxury transitions */
+    .transition-luxury {
+        transition-property: all;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 400ms;
+    }
+    
+    .transition-luxury-fast {
+        transition-property: all;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 200ms;
+    }
+    
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+        .transition-luxury,
+        .transition-luxury-fast {
+            transition-duration: 0ms;
+        }
+    }
+    
+    /* Luxury hover effects */
+    .hover-lift {
+        @apply transition-luxury;
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-2px);
+    }
+    
+    .hover-zoom {
+        @apply transition-luxury overflow-hidden;
+    }
+    
+    .hover-zoom img {
+        @apply transition-luxury;
+    }
+    
+    .hover-zoom:hover img {
+        transform: scale(1.05);
+    }
+    
+    /* Fade in animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        .animate-fade-in {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+}

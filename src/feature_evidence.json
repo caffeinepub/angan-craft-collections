@@ -1,0 +1,188 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-redesign-the-existing-homepage-hero-section-to-use-the-exact-new-copy-and-cta-headline-elevate-your-bedroom-into-a-luxury-sanctuary-subheading-premium-3d-5d-7d-bedsheets-crafted-for-elegance-comfort-and-button-label-shop-collection-while-keeping-the-layout-minimal-elegant-and-high-impact-with-the-existing-high-quality-lifestyle-bedroom-hero-image",
+      "featureTitle": "Redesign the existing homepage hero section to use the exact new copy and CTA: Headline “Elevate Your Bedroom into a Luxury Sanctuary”, subheading “Premium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort”, and button label “Shop Collection”, while keeping the layout minimal, elegant, and high-impact with the existing high-quality lifestyle bedroom hero image.",
+      "files": [
+        "frontend/src/lib/copy.ts",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-about-section-on-the-homepage-containing-the-exact-provided-paragraph-copy-styled-consistently-with-the-site-s-luxury-minimal-system",
+      "featureTitle": "Add an “About” section on the homepage containing the exact provided paragraph copy, styled consistently with the site’s luxury minimal system.",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-standardize-the-product-description-presentation-across-all-products-into-a-premium-benefit-focused-bullet-point-template-replacing-generic-flat-single-line-descriptions-in-the-ui-use-the-exact-bullet-statements-provided-by-the-user-as-the-default-template",
+      "featureTitle": "Standardize the product description presentation across all products into a premium, benefit-focused bullet-point template (replacing generic/flat single-line descriptions in the UI). Use the exact bullet statements provided by the user as the default template.",
+      "files": [
+        "frontend/src/components/products/ProductCard.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-shopify-powered-dynamic-collections-for-trending-now-best-sellers-new-arrivals-and-curated-collections-such-as-royal-collection-modern-luxury-collection-and-premium-7d-series-and-expose-these-as-real-collection-driven-browsing-experiences",
+      "featureTitle": "Implement Shopify-powered dynamic collections for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections such as “Royal Collection”, “Modern Luxury Collection”, and “Premium 7D Series”, and expose these as real collection-driven browsing experiences.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useShopifyProducts.ts",
+        "frontend/src/lib/shopify/client.ts",
+        "frontend/src/lib/shopify/types.ts",
+        "frontend/src/pages/CollectionPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-feature-curated-sections-on-the-homepage-for-trending-now-best-sellers-new-arrivals-and-curated-collections-e-g-royal-modern-luxury-premium-7d-series-each-section-showing-a-curated-product-subset-with-clear-section-headings-and-links-to-the-corresponding-full-collection-view",
+      "featureTitle": "Feature curated sections on the homepage for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections (e.g., Royal/Modern Luxury/Premium 7D Series), each section showing a curated product subset with clear section headings and links to the corresponding full collection view.",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-site-navigation-menu-to-include-the-user-s-suggested-menu-items-backed-by-shopify-collections-filters-where-relevant-home-shop-3d-bedsheets-5d-bedsheets-7d-bedsheets-pillow-covers-new-arrivals-best-sellers-about-us-contact",
+      "featureTitle": "Update the site navigation/menu to include the user’s suggested menu items, backed by Shopify collections/filters where relevant: Home, Shop, 3D Bedsheets, 5D Bedsheets, 7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers, About Us, Contact.",
+      "files": [
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-value-trust-ux-blocks-across-both-the-homepage-and-product-detail-pages-to-highlight-customer-reviews-free-shipping-info-easy-return-policy-secure-checkout-and-cash-on-delivery-only-if-supported",
+      "featureTitle": "Add value/trust UX blocks across both the homepage and product detail pages to highlight: Customer Reviews, Free Shipping info, Easy Return Policy, Secure Checkout, and Cash on Delivery (only if supported).",
+      "files": [
+        "frontend/src/components/common/TrustValueBlocks.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-merchandising-modules-1-limited-stock-available-messaging-that-appears-contextually-on-product-detail-pages-when-inventory-is-low-based-on-shopify-availability-data-and-2-curated-homepage-discovery-modules-for-trending-now-best-sellers-new-arrivals-if-not-already-covered-by-other-homepage-sections-ensure-these-modules-are-present",
+      "featureTitle": "Add merchandising modules: (1) “Limited Stock Available” messaging that appears contextually on product detail pages when inventory is low (based on Shopify availability data), and (2) curated homepage discovery modules for “Trending Now / Best Sellers / New Arrivals” (if not already covered by other homepage sections, ensure these modules are present).",
+      "files": [
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-optional-luxury-homepage-enhancements-consistent-with-minimal-luxury-styling-a-why-choose-us-section-using-the-provided-checklist-items-b-an-instagram-social-proof-section-showing-a-small-grid-of-customer-photo-placeholders-and-c-a-slim-top-offer-banner-with-the-text-free-shipping-on-orders-above-999",
+      "featureTitle": "Implement optional luxury homepage enhancements consistent with minimal luxury styling: (a) “Why Choose Us” section using the provided checklist items, (b) an Instagram/social-proof section showing a small grid of customer-photo placeholders, and (c) a slim top offer banner with the text “Free Shipping on Orders Above ₹999”.",
+      "files": [
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/components/layout/TopOfferBanner.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

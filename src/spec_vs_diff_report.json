@@ -1,0 +1,90 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T06:39:13.053Z",
+  "summary": "Diff implements Shopify-powered collection routing and fetching, new homepage/brand copy constants, top offer banner, trust/value blocks, and cart/checkout utilities. However, several copy-accuracy requirements (About paragraph and exact product bullet template) cannot be verified or appear to be implemented with different text, and Cash on Delivery is always shown without evidence of support-checking.",
+  "missing_requirements": [
+    {
+      "id": "REQ-17",
+      "requirement": "Add an “About” section on the homepage containing the exact provided paragraph copy.",
+      "reason": "The diff shows new about copy in BRAND_COPY.about.intro, but it is not the \"exact provided paragraph\" from the request (the provided paragraph is not present in the diff evidence). Also, the HomePage render is truncated so the presence of an About section cannot be confirmed from the summary.",
+      "evidence": [
+        "frontend/src/lib/copy.ts",
+        "frontend/src/pages/HomePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Standardize product description presentation into a premium bullet-point template using exactly the provided bullet statements across PDP and any summary placements (or omit summaries).",
+      "reason": "The diff introduces BRAND_COPY.productFeatures bullets, but there is no evidence these are the user-provided exact bullet statements, and the ProductDetailPage rendering is truncated so it cannot be confirmed that the main description area is actually rendered as a bulleted list using those lines.",
+      "evidence": [
+        "frontend/src/lib/copy.ts",
+        "frontend/src/pages/ProductDetailPage.tsx (truncated)",
+        "frontend/src/components/products/ProductCard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "requirement": "Display Cash on Delivery only when the app can confidently represent it as supported; otherwise omit or label non-misleadingly.",
+      "reason": "TrustValueBlocks defaults to showCOD=true and selects COD from BRAND_COPY.trustBar unless showCOD is explicitly set false; there is no evidence of any Shopify/config-based capability check controlling showCOD.",
+      "evidence": [
+        "frontend/src/components/common/TrustValueBlocks.tsx",
+        "frontend/src/lib/copy.ts",
+        "frontend/src/pages/ProductDetailPage.tsx (truncated)",
+        "frontend/src/pages/HomePage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "requirement": "Show “Limited Stock Available” messaging on PDP only under a defined low-stock condition using Shopify quantityAvailable data, and not for out-of-stock/unknown.",
+      "reason": "ProductDetailPage defines an isLowStock condition using quantityAvailable, but the diff is truncated before showing any UI that actually renders the “Limited Stock Available” messaging.",
+      "evidence": [
+        "frontend/src/pages/ProductDetailPage.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added trust-bar icon assets for 'Fast Shipping' and 'Secure Payments' that were not listed in the required image set.",
+      "reason": "The BuildRequest explicitly requires icons for customer reviews, easy returns, and cash on delivery (plus Instagram tiles). The diff references additional generated icon paths for shipping and secure payments.",
+      "evidence": [
+        "frontend/src/lib/copy.ts"
+      ]
+    },
+    {
+      "description": "Added multiple new homepage content modules (e.g., 'Shop The Look', testimonials, newsletter copy) beyond the explicitly requested homepage enhancements.",
+      "reason": "REQ-24 only specifies Why Choose Us, Instagram/social-proof grid, and top offer banner. The diff shows additional modules/copy structures and arrays that suggest extra homepage sections not requested.",
+      "evidence": [
+        "frontend/src/lib/copy.ts",
+        "frontend/src/pages/HomePage.tsx (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/common/TrustValueBlocks.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/layout/SiteLayout.tsx",
+    "frontend/src/components/layout/TopOfferBanner.tsx",
+    "frontend/src/components/products/ProductCard.tsx",
+    "frontend/src/hooks/useCart.ts",
+    "frontend/src/hooks/useShopifyProduct.ts",
+    "frontend/src/hooks/useShopifyProducts.ts",
+    "frontend/src/lib/copy.ts",
+    "frontend/src/lib/money.ts",
+    "frontend/src/lib/queryKeys.ts",
+    "frontend/src/lib/shopify/checkout.ts",
+    "frontend/src/lib/shopify/client.ts",
+    "frontend/src/lib/shopify/config.ts",
+    "frontend/src/lib/shopify/types.ts",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CollectionPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "project_state.json"
+  ]
+}

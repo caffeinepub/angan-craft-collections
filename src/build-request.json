@@ -1,0 +1,210 @@
+{
+  "kind": "build_request",
+  "title": "Luxury homepage hero refresh, premium product bullets, and Shopify-powered dynamic collections + trust modules",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "text": "Redesign the existing homepage hero section to use the exact new copy and CTA: Headline “Elevate Your Bedroom into a Luxury Sanctuary”, subheading “Premium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort”, and button label “Shop Collection”, while keeping the layout minimal, elegant, and high-impact with the existing high-quality lifestyle bedroom hero image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Add a hero section like this:\n\n“Elevate Your Bedroom into a Luxury Sanctuary”\nPremium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort\n\nAdd:\n\nHigh-quality lifestyle image (bedroom aesthetic)\n\n“Shop Collection” button",
+          "Please redesign the existing hero section using the new heading, subheading, image, and CTA. It should remain minimal, elegant, and aligned with a premium luxury aesthetic. Avoid clutter and ensure strong visual impact with high-quality imagery."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage hero headline text matches exactly: “Elevate Your Bedroom into a Luxury Sanctuary”.",
+        "Homepage hero subheading text matches exactly: “Premium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort”.",
+        "Homepage hero primary CTA label matches exactly: “Shop Collection” and routes to the main shop/products experience.",
+        "Hero remains visually minimal (no additional clutter added) and preserves premium luxury styling."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add an “About” section on the homepage containing the exact provided paragraph copy, styled consistently with the site’s luxury minimal system.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add About Section on homepage:\n\n“At Angan Craft Collections, we bring the warmth of Indian craftsmanship into modern luxury living. Our 3D, 5D & 7D bedsheets are designed to transform everyday spaces into elegant experiences.”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage contains an “About” section including the paragraph text exactly as provided.",
+        "Section typography and spacing match the existing luxury minimal visual system.",
+        "Section renders correctly on mobile, tablet, and desktop."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Standardize the product description presentation across all products into a premium, benefit-focused bullet-point template (replacing generic/flat single-line descriptions in the UI). Use the exact bullet statements provided by the user as the default template.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Fix product description format:\n\nInstead of:\nBedsheet 3D design\n\nUse:\n\nUltra-soft premium fabric\n\nVibrant 3D print technology\n\nFade-resistant colors\n\nBreathable & skin-friendly\n\nPerfect for modern interiors\n\n👉 Make every product feel special, not generic",
+          "Apply the upgraded bullet-point format as a standard template across all products (3D, 5D, 7D bedsheets and related items). The tone should feel premium, consistent, and benefit-focused, not generic."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On Product Detail pages, the main description area is rendered as a bulleted list using exactly the provided bullet lines.",
+        "On Product Card/Product Listing and any other product summary placements that show descriptions, descriptions are not shown as generic one-liners; they follow the same premium bullet template or are omitted in favor of clean presentation (no generic text).",
+        "No product shows raw/flat “Bedsheet 3D design”-style UI description formatting."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Implement Shopify-powered dynamic collections for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections such as “Royal Collection”, “Modern Luxury Collection”, and “Premium 7D Series”, and expose these as real collection-driven browsing experiences.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Add:\n\n“Limited Stock Available”\n\n“Trending Now”\n\n“Best Sellers”\n\n“New Arrivals”",
+          "Trending Now, Best Sellers, New Arrivals, and collection categories (such as Royal Collection, Modern Luxury, etc.) should be implemented as real dynamic collections powered by Shopify data."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App can fetch and display products for each requested dynamic collection from Shopify (not hardcoded).",
+        "Each dynamic collection has a dedicated navigable view (route/page) that lists the collection’s products.",
+        "Collection views support existing grid responsiveness and maintain luxury styling consistency."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Feature curated sections on the homepage for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections (e.g., Royal/Modern Luxury/Premium 7D Series), each section showing a curated product subset with clear section headings and links to the corresponding full collection view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "These should also be featured as curated sections on the homepage for better user experience and discovery."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage includes distinct sections titled “Trending Now”, “Best Sellers”, and “New Arrivals”.",
+        "Homepage also includes sections for the curated collections mentioned by the user (Royal Collection, Modern Luxury Collection, Premium 7D Series).",
+        "Each homepage section renders a product subset and provides a link/CTA to view the full collection page."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Update the site navigation/menu to include the user’s suggested menu items, backed by Shopify collections/filters where relevant: Home, Shop, 3D Bedsheets, 5D Bedsheets, 7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers, About Us, Contact.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Suggested Menu:\n\nHome\n\nShop\n\n3D Bedsheets\n\n5D Bedsheets\n\n7D Bedsheets\n\nPillow Covers\n\nNew Arrivals\n\nBest Sellers\n\nAbout Us\n\nContact"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header navigation includes links for all listed items (responsive for desktop and mobile menus).",
+        "Menu entries that represent product groupings (3D/5D/7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers) route to collection-driven product listings (Shopify-powered).",
+        "“Home”, “About Us”, and “Contact” route to existing pages."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Add value/trust UX blocks across both the homepage and product detail pages to highlight: Customer Reviews, Free Shipping info, Easy Return Policy, Secure Checkout, and Cash on Delivery (only if supported).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add:\n\n⭐ Customer Reviews\n\n🚚 Free Shipping info\n\n🔁 Easy Return Policy\n\n🔒 Secure Checkout\n\n📦 Cash on Delivery (if possible)\n\n👉 Put these on homepage + product page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage displays all listed trust/value items in a consistent, minimal luxury block.",
+        "Product Detail page displays the same trust/value items in a consistent, minimal luxury block.",
+        "Cash on Delivery is displayed only when the app can confidently represent it as supported; otherwise it is omitted or labeled in a non-misleading way (no false promise)."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Add merchandising modules: (1) “Limited Stock Available” messaging that appears contextually on product detail pages when inventory is low (based on Shopify availability data), and (2) curated homepage discovery modules for “Trending Now / Best Sellers / New Arrivals” (if not already covered by other homepage sections, ensure these modules are present).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add:\n\n“Limited Stock Available”\n\n“Trending Now”\n\n“Best Sellers”\n\n“New Arrivals”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product Detail page can display “Limited Stock Available” only under a defined low-stock condition using Shopify data (e.g., quantityAvailable under a chosen threshold).",
+        "“Limited Stock Available” does not show for out-of-stock items or items without low-stock signal.",
+        "Homepage includes clear discovery modules for “Trending Now”, “Best Sellers”, and “New Arrivals” (may be satisfied by the curated homepage sections)."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Implement optional luxury homepage enhancements consistent with minimal luxury styling: (a) “Why Choose Us” section using the provided checklist items, (b) an Instagram/social-proof section showing a small grid of customer-photo placeholders, and (c) a slim top offer banner with the text “Free Shipping on Orders Above ₹999”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "✨ 3. Add “Why Choose Us”\n\nExample:\n\n✔ Premium Quality Fabric\n✔ Unique 3D & 7D Designs\n✔ Affordable Luxury\n✔ Trusted by Customers\n\n✨ 4. Instagram Section\n\nShow your social proof:\n\nCustomer photos\n\nReal usage\n\n✨ 5. Offer Banner\n\nTop bar:\n\n“Free Shipping on Orders Above ₹999”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage includes a “Why Choose Us” section with the four provided checklist lines.",
+        "Homepage includes an Instagram/social-proof section with a simple grid layout and placeholder images (static assets).",
+        "A slim offer banner appears at the top of the site with the exact text “Free Shipping on Orders Above ₹999”, styled to remain minimal and non-cluttered."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all backend logic in backend/main.mo); only add backend migration if existing stable state must change.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose instead).",
+    "All user-facing text must be in English and match a premium, minimal luxury tone.",
+    "Dynamic collections must be powered by Shopify Storefront API data (no hardcoded product lists)."
+  ],
+  "nonGoals": [
+    "Implementing third-party authentication providers (only Internet Identity is supported).",
+    "Adding external databases or non-Motoko backend services.",
+    "Real-time features (websockets/chat/push notifications).",
+    "Guaranteeing Cash on Delivery support if Shopify/store configuration cannot validate it."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal soft-gold line icon for customer reviews (icon-customer-reviews.dim_128x128.png)",
+      "Minimal soft-gold line icon for easy returns (icon-easy-returns.dim_128x128.png)",
+      "Minimal soft-gold line icon for cash on delivery (icon-cash-on-delivery.dim_128x128.png)",
+      "Instagram-style luxury photo placeholder tile 1 (instagram-1.dim_1200x1200.png)",
+      "Instagram-style luxury photo placeholder tile 2 (instagram-2.dim_1200x1200.png)",
+      "Instagram-style luxury photo placeholder tile 3 (instagram-3.dim_1200x1200.png)",
+      "Instagram-style luxury photo placeholder tile 4 (instagram-4.dim_1200x1200.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Expand the Angan Craft Collections premium minimal luxury Shopify-powered storefront to include a redesigned homepage hero, standardized premium bullet-style product descriptions across all products, and new dynamic Shopify-driven collection experiences (Trending Now, Best Sellers, New Arrivals, and curated collections like Royal/Modern Luxury) surfaced in navigation and as curated homepage sections, plus enhanced trust/value messaging (reviews, shipping/returns/security/COD) across homepage and product pages.",
+  "architectural_notes": [
+    "Shopify is the commerce backend for products, inventory/stock levels, and checkout (payments, order processing, security).",
+    "Frontend pulls product data from Shopify (images, prices, variants) and keeps inventory/availability synchronized automatically.",
+    "On-site cart is for UX only; all checkout actions redirect to Shopify checkout (cart checkout redirects with all items; Buy Now redirects with single item).",
+    "Premium minimal luxury UI rules: whitespace, clean layout, premium imagery; avoid flashy sale banners, clutter, too many fonts, loud colors.",
+    "Mobile-first responsive layout with performance optimization and smooth fade animations/transitions.",
+    "Use Shopify collection data (and/or Shopify-derived rules like best-selling/newest) to power navigation items and curated homepage sections such as Trending Now, Best Sellers, New Arrivals, and named curated collections."
+  ],
+  "known_issues": [],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- Minimal soft-gold line icon for customer reviews (icon-customer-reviews.dim_128x128.png)\n- Minimal soft-gold line icon for easy returns (icon-easy-returns.dim_128x128.png)\n- Minimal soft-gold line icon for cash on delivery (icon-cash-on-delivery.dim_128x128.png)\n- Instagram-style luxury photo placeholder tile 1 (instagram-1.dim_1200x1200.png)\n- Instagram-style luxury photo placeholder tile 2 (instagram-2.dim_1200x1200.png)\n- Instagram-style luxury photo placeholder tile 3 (instagram-3.dim_1200x1200.png)\n- Instagram-style luxury photo placeholder tile 4 (instagram-4.dim_1200x1200.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-site-wide-premium-minimal-luxury-visual-system-for-angan-craft-collections-using-the-provided-palette-soft-beige-f5f1ea-ivory-faf8f3-warm-white-ffffff-soft-gold-accent-c6a75e-deep-charcoal-text-2b2b2b-and-typography-playfair-display-style-serif-headings-lato-poppins-style-sans-body-enforcing-whitespace-minimal-section-copy-and-avoiding-loud-colors-clutter-and-flashy-sale-banners",
+      "title": "Implement a site-wide premium, minimal, luxury visual system for Angan Craft Collections using the provided palette (Soft Beige #F5F1EA, Ivory #FAF8F3, Warm White #FFFFFF, Soft Gold accent #C6A75E, Deep Charcoal text #2B2B2B) and typography (Playfair Display-style serif headings + Lato/Poppins-style sans body), enforcing whitespace, minimal section copy, and avoiding loud colors, clutter, and flashy sale banners.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-smooth-subtle-animations-and-clean-transitions-across-the-site-e-g-fade-slide-in-on-section-reveal-hover-zoom-on-product-imagery-cards-button-links-transitions-while-respecting-reduced-motion-user-preferences",
+      "title": "Add smooth, subtle animations and clean transitions across the site (e.g., fade/slide-in on section reveal, hover zoom on product imagery/cards, button/links transitions) while respecting reduced-motion user preferences.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-entire-layout-is-fully-responsive-and-mobile-first-across-mobile-tablet-and-desktop-including-grids-product-listing-navigation-media-typography-scale-and-cart-checkout-flows",
+      "title": "Ensure the entire layout is fully responsive and mobile-first across mobile, tablet, and desktop, including grids (product listing), navigation, media, typography scale, and cart/checkout flows.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optimize-performance-and-loading-speed-implement-image-optimization-patterns-proper-sizing-lazy-loading-minimize-layout-shifts-and-use-efficient-data-fetching-caching-for-shopify-data",
+      "title": "Optimize performance and loading speed: implement image optimization patterns (proper sizing, lazy loading), minimize layout shifts, and use efficient data fetching/caching for Shopify data.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-shopify-storefront-integration-to-pull-product-catalog-data-images-prices-variants-and-stock-availability-directly-from-shopify-with-automatic-synchronization-through-live-api-reads-and-consistent-caching-invalidation-behavior",
+      "title": "Implement Shopify Storefront integration to pull product catalog data (images, prices, variants, and stock/availability) directly from Shopify, with automatic synchronization through live API reads and consistent caching/invalidation behavior.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-homepage-per-the-provided-luxury-structure-full-width-hero-headline-subtext-cta-with-fade-in-4-collection-cards-3d-5d-7d-signature-with-hover-animation-and-links-to-filtered-product-listing-trust-bar-shop-the-look-lifestyle-setups-with-cta-featured-products-horizontal-showcase-with-quick-view-limited-signature-banner-section-brand-story-preview-with-cta-to-about-testimonials-section-newsletter-section-and-a-luxury-footer-dark-charcoal-background-with-specified-links-and-icons",
+      "title": "Build the Homepage per the provided luxury structure: full-width hero (headline/subtext/CTA with fade-in), 4 collection cards (3D/5D/7D/Signature) with hover animation and links to filtered product listing, trust bar, 'Shop The Look' lifestyle setups with CTA, featured products horizontal showcase with quick view, limited/signature banner section, brand story preview with CTA to About, testimonials section, newsletter section, and a luxury footer (dark charcoal background) with specified links and icons.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-product-listing-page-luxury-grid-responsive-3-4-columns-on-desktop-large-product-images-on-white-ivory-background-filters-for-3d-5d-7d-signature-and-price-range-sorting-for-newest-price-best-selling-and-subtle-hover-zoom-effects-without-sale-labels",
+      "title": "Implement the Product Listing page: luxury grid (responsive 3–4 columns on desktop), large product images on white/ivory background, filters for 3D/5D/7D/Signature and price range, sorting for Newest/Price/Best Selling, and subtle hover zoom effects without sale labels.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-product-detail-page-zoomable-image-gallery-with-thumbnails-product-name-price-luxury-description-variant-size-selector-tied-to-shopify-variants-availability-add-to-cart-and-buy-now-actions-and-below-the-fold-sections-for-fabric-care-shipping-customer-reviews-related-products-plus-an-optional-complete-the-look-suggestions-section",
+      "title": "Implement the Product Detail page: zoomable image gallery with thumbnails, product name/price/luxury description, variant/size selector tied to Shopify variants + availability, Add to Cart and Buy Now actions, and below-the-fold sections for Fabric & Care, Shipping, Customer reviews, Related products, plus an optional 'Complete the Look' suggestions section.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-on-site-cart-experience-add-items-from-pdp-view-edit-cart-on-site-with-product-image-quantity-controls-line-totals-and-cart-total-amount-persist-cart-between-sessions-keep-cart-ui-minimal-and-distraction-free-no-popups",
+      "title": "Implement on-site cart experience: add items from PDP, view/edit cart on-site with product image, quantity controls, line totals, and cart total amount; persist cart between sessions; keep cart UI minimal and distraction-free (no popups).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-shopify-checkout-redirection-flows-a-cart-checkout-button-redirects-to-shopify-secure-checkout-with-all-selected-cart-items-b-buy-now-redirects-directly-to-shopify-checkout-for-the-selected-product-variant-without-requiring-on-site-cart",
+      "title": "Implement Shopify checkout redirection flows: (a) cart checkout button redirects to Shopify secure checkout with all selected cart items; (b) Buy Now redirects directly to Shopify checkout for the selected product/variant without requiring on-site cart.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-about-us-page-with-a-luxury-storytelling-tone-and-sections-our-vision-our-craftsmanship-our-commitment-to-quality-including-premium-lifestyle-placeholder-images",
+      "title": "Create the About Us page with a luxury storytelling tone and sections: Our Vision, Our Craftsmanship, Our Commitment to Quality, including premium lifestyle placeholder images.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-contact-page-with-an-elegant-minimal-contact-form-plus-whatsapp-quick-link-email-address-and-social-links-in-a-simple-refined-layout",
+      "title": "Create the Contact page with an elegant, minimal contact form plus WhatsApp quick link, email address, and social links in a simple refined layout.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-placeholder-premium-images-hero-lifestyle-collection-category-imagery-testimonial-avatars-portraits-and-wire-them-into-the-homepage-about-page-and-any-relevant-sections-as-static-assets-allow-easy-replacement-later-without-layout-changes",
+      "title": "Add placeholder premium images (hero, lifestyle, collection/category imagery, testimonial avatars/portraits) and wire them into the homepage, about page, and any relevant sections as static assets; allow easy replacement later without layout changes.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-user-facing-text-throughout-the-app-is-in-english-and-matches-the-luxury-brand-tone-confident-minimal-timeless",
+      "title": "Ensure all user-facing text throughout the app is in English and matches the luxury brand tone (confident, minimal, timeless).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-redesign-the-existing-homepage-hero-section-to-use-the-exact-new-copy-and-cta-headline-elevate-your-bedroom-into-a-luxury-sanctuary-subheading-premium-3d-5d-7d-bedsheets-crafted-for-elegance-comfort-and-button-label-shop-collection-while-keeping-the-layout-minimal-elegant-and-high-impact-with-the-existing-high-quality-lifestyle-bedroom-hero-image",
+      "title": "Redesign the existing homepage hero section to use the exact new copy and CTA: Headline “Elevate Your Bedroom into a Luxury Sanctuary”, subheading “Premium 3D, 5D & 7D Bedsheets Crafted for Elegance & Comfort”, and button label “Shop Collection”, while keeping the layout minimal, elegant, and high-impact with the existing high-quality lifestyle bedroom hero image.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-about-section-on-the-homepage-containing-the-exact-provided-paragraph-copy-styled-consistently-with-the-site-s-luxury-minimal-system",
+      "title": "Add an “About” section on the homepage containing the exact provided paragraph copy, styled consistently with the site’s luxury minimal system.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-standardize-the-product-description-presentation-across-all-products-into-a-premium-benefit-focused-bullet-point-template-replacing-generic-flat-single-line-descriptions-in-the-ui-use-the-exact-bullet-statements-provided-by-the-user-as-the-default-template",
+      "title": "Standardize the product description presentation across all products into a premium, benefit-focused bullet-point template (replacing generic/flat single-line descriptions in the UI). Use the exact bullet statements provided by the user as the default template.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-shopify-powered-dynamic-collections-for-trending-now-best-sellers-new-arrivals-and-curated-collections-such-as-royal-collection-modern-luxury-collection-and-premium-7d-series-and-expose-these-as-real-collection-driven-browsing-experiences",
+      "title": "Implement Shopify-powered dynamic collections for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections such as “Royal Collection”, “Modern Luxury Collection”, and “Premium 7D Series”, and expose these as real collection-driven browsing experiences.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-feature-curated-sections-on-the-homepage-for-trending-now-best-sellers-new-arrivals-and-curated-collections-e-g-royal-modern-luxury-premium-7d-series-each-section-showing-a-curated-product-subset-with-clear-section-headings-and-links-to-the-corresponding-full-collection-view",
+      "title": "Feature curated sections on the homepage for “Trending Now”, “Best Sellers”, “New Arrivals”, and curated collections (e.g., Royal/Modern Luxury/Premium 7D Series), each section showing a curated product subset with clear section headings and links to the corresponding full collection view.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-navigation-menu-to-include-the-user-s-suggested-menu-items-backed-by-shopify-collections-filters-where-relevant-home-shop-3d-bedsheets-5d-bedsheets-7d-bedsheets-pillow-covers-new-arrivals-best-sellers-about-us-contact",
+      "title": "Update the site navigation/menu to include the user’s suggested menu items, backed by Shopify collections/filters where relevant: Home, Shop, 3D Bedsheets, 5D Bedsheets, 7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers, About Us, Contact.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-value-trust-ux-blocks-across-both-the-homepage-and-product-detail-pages-to-highlight-customer-reviews-free-shipping-info-easy-return-policy-secure-checkout-and-cash-on-delivery-only-if-supported",
+      "title": "Add value/trust UX blocks across both the homepage and product detail pages to highlight: Customer Reviews, Free Shipping info, Easy Return Policy, Secure Checkout, and Cash on Delivery (only if supported).",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-merchandising-modules-1-limited-stock-available-messaging-that-appears-contextually-on-product-detail-pages-when-inventory-is-low-based-on-shopify-availability-data-and-2-curated-homepage-discovery-modules-for-trending-now-best-sellers-new-arrivals-if-not-already-covered-by-other-homepage-sections-ensure-these-modules-are-present",
+      "title": "Add merchandising modules: (1) “Limited Stock Available” messaging that appears contextually on product detail pages when inventory is low (based on Shopify availability data), and (2) curated homepage discovery modules for “Trending Now / Best Sellers / New Arrivals” (if not already covered by other homepage sections, ensure these modules are present).",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-optional-luxury-homepage-enhancements-consistent-with-minimal-luxury-styling-a-why-choose-us-section-using-the-provided-checklist-items-b-an-instagram-social-proof-section-showing-a-small-grid-of-customer-photo-placeholders-and-c-a-slim-top-offer-banner-with-the-text-free-shipping-on-orders-above-999",
+      "title": "Implement optional luxury homepage enhancements consistent with minimal luxury styling: (a) “Why Choose Us” section using the provided checklist items, (b) an Instagram/social-proof section showing a small grid of customer-photo placeholders, and (c) a slim top offer banner with the text “Free Shipping on Orders Above ₹999”.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up Shopify backend integration: pull products (images, prices, variants) + stock levels with automatic synchronization; use Shopify for checkout, payments, and order processing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement on-site browsing + cart experience: add to cart, edit cart (quantity, totals), and redirect cart checkout to Shopify checkout with selected items",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement “Buy Now” to take customer directly to Shopify checkout for that product (bypass on-site cart)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Build luxury homepage per provided structure (hero, collections, trust bar, shop-the-look, featured products carousel, limited collection banner, story preview, testimonials, newsletter, luxury footer)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Build Product Listing page with luxury grid, filters (3D/5D/7D/Signature, price range), sorting (newest/price/best selling), and subtle hover animations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Build Product Detail page with zoomable gallery, variants/size selector, luxury description, add-to-cart + buy-now, details tabs/sections, reviews, related products, and optional “Complete the Look”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Create About Us page with luxury storytelling sections (Vision, Craftsmanship, Commitment to Quality) and lifestyle placeholder imagery",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create Contact page with elegant form, WhatsApp quick link, email address, and social links (simple/refined)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Apply luxury brand system + rules site-wide (minimal, whitespace, premium imagery, no flashy sale banners, limited fonts/colors; Playfair-style headings + Lato/Poppins-style body; specified palette)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Technical foundation: mobile-first responsive design, fast loading/performance optimization, smooth fade animations/transitions, and placeholder premium/lifestyle images until final assets provided",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Implement a minimal backend contact submission handler in the single Motoko actor to store contact form submissions (timestamp, name, email, message) and expose a query method to list submissions for administrative review during development.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Redesign the existing homepage hero using the new headline/subheadline, high-quality lifestyle bedroom image, and “Shop Collection” CTA while keeping the layout minimal, elegant, and high-impact",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Standardize product descriptions across all products into a premium, benefit-focused bullet template (replacing generic/flat descriptions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Implement Shopify-powered dynamic collections for Trending Now, Best Sellers, New Arrivals, and curated collections (e.g., Royal Collection, Modern Luxury Collection, Premium 7D Series) and surface them as curated homepage sections",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Update site navigation/menu to include collection-based entries (Home, Shop, 3D/5D/7D Bedsheets, Pillow Covers, New Arrivals, Best Sellers, About Us, Contact) backed by Shopify collections/filters",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Add value/trust UX blocks across homepage + product pages: Customer Reviews, Free Shipping info, Easy Return Policy, Secure Checkout, and Cash on Delivery (if supported)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Add marketing/merchandising modules: “Limited Stock Available” messaging and homepage sections for Trending Now / Best Sellers / New Arrivals discovery",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Add optional luxury homepage enhancements: “Why Choose Us” section, Instagram/social proof section, and a top offer banner (e.g., “Free Shipping on Orders Above ₹999”) consistent with minimal luxury styling",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Angan Craft Collections",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
